@@ -4,6 +4,7 @@ I recommend using Gulp, instead of a PHP package, to compress the HTML that gets
 
 ```javascript
 var htmlmin = require('gulp-htmlmin');
+var gulp = require('gulp');
 
 gulp.task('compress', function() {
     var opts = {
