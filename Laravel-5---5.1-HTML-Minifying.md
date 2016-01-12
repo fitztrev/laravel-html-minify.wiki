@@ -14,7 +14,7 @@ gulp.task('compress', function() {
         minifyJS:              true
     };
 
-    return gulp.src('./storage/framework/views/**/*')
+    return gulp.src('./storage/framework/views/*')
                .pipe(htmlmin(opts))
                .pipe(gulp.dest('./storage/framework/views/'));
 });
