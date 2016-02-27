@@ -11,7 +11,8 @@ gulp.task('compress', function() {
         collapseWhitespace:    true,
         removeAttributeQuotes: true,
         removeComments:        true,
-        minifyJS:              true
+        minifyJS:              true,
+        ignoreCustomFragments: [/<\?php[\s\S]*?\?>/g]
     };
 
     return gulp.src('./storage/framework/views/*')
