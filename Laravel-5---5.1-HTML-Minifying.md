@@ -20,6 +20,36 @@ gulp.task('compress', function() {
 });
 ```
 
+### Via create your own Elixir task
+
+```js
+var elixir  = require('laravel-elixir'),
+    gulp    = require('gulp'),
+    htmlmin = require('gulp-htmlmin');
+
+elixir.extend('compress', function() {
+    new elixir.Task('compress', function() {
+        return gulp.src('./storage/framework/views/*')
+            .pipe(htmlmin({
+                collapseWhitespace:    true,
+                removeAttributeQuotes: true,
+                removeComments:        true,
+                minifyJS:              true,
+            }))
+            .pipe(gulp.dest('./storage/framework/views/'));
+    })
+    .watch('./storage/framework/views/*');
+});
+```
+
+Be sure you add your task in Elixir task list:
+
+```js
+elixir(function(mix) {
+    mix.compress();
+});
+```
+
 ### Call the gulp task
 
 ```bash
